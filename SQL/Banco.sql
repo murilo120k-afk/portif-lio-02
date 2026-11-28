@@ -10,4 +10,5 @@ CREATE TABLE IF NOT EXISTS livros (
   titulo VARCHAR(150) NOT NULL,
   categoria VARCHAR(100) NOT NULL,
   quantidade INT NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) 
+ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -18,14 +18,14 @@ $id = (int) ($_POST["id"] ?? 0);
 $titulo = trim($_POST["titulo"] ?? "");
 $autor = trim($_POST["autor"] ?? "");
 $categoria = trim($_POST["categoria"] ?? "");
-$quantidade = (int) ($_POST["quantidade"] ?? 0);
+$quantidade = (int) ($_POST["quantidade"] ?? -1);
 
 if (
     $id <= 0 ||
     $titulo === "" ||
     $autor === "" ||
     $categoria === "" ||
-    $quantidade <= 0
+    $quantidade < 0
 ) {
     die("Preencha todos os campos obrigatórios com valores válidos.");
 }
@@ -56,15 +56,16 @@ $stmt->bind_param(
 );
 
 if ($stmt->execute()) {
-    echo "
-        <h1>Livro atualizado com sucesso!</h1>
-        <a href=\"../lista.html\">Voltar para a lista</a>
-    ";
-} else {
-    echo "Erro ao atualizar o livro: " . $stmt->error;
+    $mensagem = urlencode("Livro atualizado com sucesso!");
+    $stmt->close();
+    $conexao->close();
+
+    header("Location: ../HTML/lista.html?mensagem=$mensagem");
+    exit;
 }
 
+$erro = $stmt->error;
 $stmt->close();
 $conexao->close();
+die("Erro ao atualizar o livro: " . $erro);
 
-?>

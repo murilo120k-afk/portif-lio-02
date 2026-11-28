@@ -1,9 +1,8 @@
 <?php
 
 require_once "conexao.php";
-$conexao = mysqli_connect($servidor, $usuario, $senha, $banco);
 
-header('Content-Type: application/json; charset=utf-8');
+header("Content-Type: application/json; charset=utf-8");
 
 function responder($dados, $status = 200)
 {
@@ -12,38 +11,49 @@ function responder($dados, $status = 200)
     exit;
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    responder(
-        ['mensagem' => 'Método não permitido.'],
-        405
-    );
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    responder(["mensagem" => "Método não permitido. Use POST."], 405);
 }
 
-$sql = "
-    SELECT 
-        id,
-        titulo,
-        autor,
-        categoria,
-        quantidade,
-        adicao,
-        ano_publicacao
-    FROM livros
-    ORDER BY id DESC
-";
+$conexao = mysqli_connect($servidor, $usuario, $senha, $banco);
 
-$consulta = mysqli_query($conexao, $sql);
-
-if (!$consulta) {
-    responder(
-        [
-            'mensagem' => 'Erro ao consultar os livros.',
-            'erro' => mysqli_error($conexao)
-        ],
-        500
-    );
+if (!$conexao) {
+    responder(["mensagem" => "Erro ao conectar ao banco de dados."], 500);
 }
 
-$livros = mysqli_fetch_all($consulta, MYSQLI_ASSOC);
+mysqli_set_charset($conexao, "utf8mb4");
 
-responder($livros);
+// Lê o ID enviado via JSON ou formulário POST
+$entrada = json_decode(file_get_contents("php://input"), true);
+$id = (int) ($entrada["id"] ?? $_POST["id"] ?? 0);
+
+if ($id <= 0) {
+    mysqli_close($conexao);
+    responder(["mensagem" => "ID do livro inválido."], 400);
+}
+
+$stmt = mysqli_prepare($conexao, "DELETE FROM livros WHERE id = ?");
+
+if (!$stmt) {
+    mysqli_close($conexao);
+    responder(["mensagem" => "Erro ao preparar exclusão."], 500);
+}
+
+mysqli_stmt_bind_param($stmt, "i", $id);
+
+if (mysqli_stmt_execute($stmt)) {
+    $linhasAfetadas = mysqli_stmt_affected_rows($stmt);
+    mysqli_stmt_close($stmt);
+    mysqli_close($conexao);
+
+    if ($linhasAfetadas === 0) {
+        responder(["mensagem" => "Livro não encontrado ou já excluído."], 404);
+    }
+
+    responder(["mensagem" => "Livro excluído com sucesso!"]);
+}
+
+$erro = mysqli_stmt_error($stmt);
+mysqli_stmt_close($stmt);
+mysqli_close($conexao);
+responder(["mensagem" => "Erro ao excluir livro: " . $erro], 500);

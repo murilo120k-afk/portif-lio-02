@@ -1,12 +1,13 @@
-create database if not exists KonLivro ;
-DEFAULT CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
-use KonLivro
+CREATE DATABASE IF NOT EXISTS konlivro
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
-create table if not exists livros(
-id int primary key auto_increment,
-autor varchar(100) not null,
-titulo varchar(100) not null,
-categoria varchar(100) not null,
-quantidade int default 1
-);  
+USE konlivro;
+
+CREATE TABLE IF NOT EXISTS livros (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  autor VARCHAR(120) NOT NULL,
+  titulo VARCHAR(150) NOT NULL,
+  categoria VARCHAR(100) NOT NULL,
+  quantidade INT NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

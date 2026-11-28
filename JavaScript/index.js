@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const totalEstoque = document.getElementById("totalEstoque");
   const mensagem = document.getElementById("mensagem");
 
-  const url = "../PHP/listar.php";
+  const url = "../PHP/lista.php";
 
   let livros = [];
 

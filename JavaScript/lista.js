@@ -106,7 +106,7 @@
           throw new Error("Abra o projeto por um servidor PHP, não por um duplo clique no arquivo.");
         }
 
-        const resposta = await fetch("php/listar.php", {
+        const resposta = await fetch("../PHP/lista.php", {
           headers: { Accept: "application/json" },
           cache: "no-store"
         });
@@ -115,7 +115,7 @@
         try {
           dados = await resposta.json();
         } catch {
-          throw new Error("O servidor não retornou JSON válido. Verifique php/listar.php.");
+          throw new Error("O servidor não retornou JSON válido. Verifique ../PHP/lista.php.");
         }
 
         if (!resposta.ok) {

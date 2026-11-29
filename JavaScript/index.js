@@ -10,12 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let livros = [];
 
-  /*
-   * Exibe a mensagem enviada pelo PHP.
-   *
-   * Exemplo de URL:
-   * index.html?mensagem=Livro%20cadastrado%20com%20sucesso%21
-   */
+
   const parametros = new URLSearchParams(window.location.search);
   const textoMensagem = parametros.get("mensagem");
 
@@ -27,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
       mensagem.classList.remove("visivel");
     }, 5000);
 
-    // Remove ?mensagem=... da URL sem recarregar a página.
+
     window.history.replaceState(
       {},
       document.title,

@@ -9,7 +9,7 @@ let livros = [];
 let paginaAtual = 1;
 const porPagina = 10;
 
-// Exibe mensagem se veio redirecionado da edição (?mensagem=...)
+
 const parametros = new URLSearchParams(window.location.search);
 let textoMensagem = parametros.get("mensagem");
 

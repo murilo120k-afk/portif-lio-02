@@ -5,7 +5,7 @@ const camposTexto = [
   document.getElementById("autor")
 ];
 
-// Lê mensagens de erro enviadas pelo cadastrar.php (?erro=...)
+
 const parametros = new URLSearchParams(window.location.search);
 const erroUrl = parametros.get("erro");
 
